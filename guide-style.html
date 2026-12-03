@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Guide de style de départ pour le projet IntegWeb.">
+    <title>Guide de style — Sfax en escale</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="site-header__inner page-width">
+        <a class="site-brand" href="guide-style.html" aria-label="Sfax en escale — accueil">
+          <span class="site-brand__mark" aria-hidden="true">SE</span>
+          <span class="site-brand__name">Sfax en escale</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a class="site-nav__link" href="#composants">Composants</a>
+          <a class="site-nav__link" href="#cartes">Cartes</a>
+          <a class="site-nav__link" href="#formulaires">Formulaires</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" class="page-width page-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow">Base de travail — sujet à valider en équipe</p>
+          <h1 id="hero-title">Un guide de sorties, conçu pour tous les écrans.</h1>
+          <p class="hero__text">Cette page présente les premiers choix visuels et les composants partagés. Le contenu des cartes est illustratif et devra être confirmé ou remplacé par le groupe.</p>
+          <a class="button button--primary" href="#composants">Découvrir les composants</a>
+        </div>
+        <aside class="hero-note" aria-label="Principes de conception">
+          <p class="hero-note__label">Nos principes</p>
+          <ul class="check-list">
+            <li>Navigation claire</li>
+            <li>Lecture confortable</li>
+            <li>Fonctionnement sans script pour le contenu de base</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="composants" class="content-section" aria-labelledby="components-title">
+        <div class="section-heading">
+          <p class="eyebrow">01 / éléments réutilisables</p>
+          <h2 id="components-title">Composants de départ</h2>
+          <p>Les classes suivent une convention BEM et s’appuient sur des tokens sémantiques.</p>
+        </div>
+
+        <div class="component-row">
+          <a class="button button--primary" href="#cartes">Action principale</a>
+          <a class="button button--quiet" href="#formulaires">Action secondaire</a>
+          <span class="badge">Culture</span>
+          <span class="badge badge--soft">Exemple à valider</span>
+        </div>
+      </section>
+
+      <section id="cartes" class="content-section" aria-labelledby="cards-title">
+        <div class="section-heading">
+          <p class="eyebrow">02 / grille adaptable</p>
+          <h2 id="cards-title">Exemples de cartes</h2>
+          <p>La grille passe d’une colonne sur petit écran à deux puis trois colonnes. Ces intitulés ne décrivent pas encore des lieux réels.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="experience-card">
+            <div class="experience-card__visual experience-card__visual--sun" aria-hidden="true"><span>01</span></div>
+            <div class="experience-card__body">
+              <span class="badge">Balade</span>
+              <h3 class="experience-card__title">Une promenade à imaginer</h3>
+              <p class="experience-card__text">Exemple de texte court pour résumer une sortie et aider à parcourir la grille.</p>
+              <a class="text-link" href="#formulaires">Voir un exemple <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-card__visual experience-card__visual--sea" aria-hidden="true"><span>02</span></div>
+            <div class="experience-card__body">
+              <span class="badge">Atelier</span>
+              <h3 class="experience-card__title">Une activité à partager</h3>
+              <p class="experience-card__text">La fiche complète pourra préciser le public, la durée et les informations pratiques.</p>
+              <a class="text-link" href="#formulaires">Voir un exemple <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-card__visual experience-card__visual--leaf" aria-hidden="true"><span>03</span></div>
+            <div class="experience-card__body">
+              <span class="badge">Découverte</span>
+              <h3 class="experience-card__title">Une idée pour le week-end</h3>
+              <p class="experience-card__text">Ce troisième exemple sert à vérifier le rythme, les contrastes et la mise en page.</p>
+              <a class="text-link" href="#formulaires">Voir un exemple <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="formulaires" class="content-section" aria-labelledby="form-title">
+        <div class="section-heading">
+          <p class="eyebrow">03 / champs lisibles</p>
+          <h2 id="form-title">Champ de formulaire</h2>
+          <p>Le formulaire final devra garder des libellés visibles, des consignes utiles et des erreurs compréhensibles.</p>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="email-exemple">Adresse e-mail</label>
+          <input class="form-field__control" id="email-exemple" name="email-exemple" type="email" autocomplete="email" aria-describedby="email-aide">
+          <p class="form-field__hint" id="email-aide">Exemple de champ uniquement; aucun message n’est envoyé depuis ce guide.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width site-footer__inner">
+        <p class="site-footer__brand">Sfax en escale <span>— proposition de projet IntegWeb</span></p>
+        <a class="text-link" href="#contenu">Retour en haut ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
+

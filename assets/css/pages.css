@@ -1,0 +1,12 @@
+/* Pages du projet */
+.site-nav__link[aria-current="page"]{background:var(--color-accent-soft);color:var(--color-text)}
+.page-intro{padding-block:2rem 3rem}.page-intro p{max-width:65ch;color:var(--color-muted)}
+.card-image{width:100%;aspect-ratio:8/3;object-fit:cover;background:var(--palette-sea-100)}
+.experience-card{display:flex;flex-direction:column}.experience-card__body{flex:1}
+.detail-layout{display:grid;gap:2rem}.detail-image{width:100%;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.detail-panel{padding:1.5rem;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface)}
+.contact-layout{display:grid;gap:2rem}.form-stack{display:grid;gap:1rem;max-width:42rem}
+.form-field{max-width:none}.form-field textarea{min-height:9rem;padding:var(--space-3);resize:vertical}
+.form-field select{width:100%;min-height:3rem;padding-inline:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-small);background:var(--color-page);color:var(--color-text)}
+.form-status{padding:1rem;border-radius:var(--radius-small);background:var(--color-accent-soft);color:var(--color-text)}
+@media(min-width:48rem){.detail-layout{grid-template-columns:minmax(0,1.4fr) minmax(16rem,.8fr);align-items:start}.contact-layout{grid-template-columns:1.1fr .9fr}}

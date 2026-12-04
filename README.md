@@ -1,28 +1,30 @@
-# IntegWeb — démarrage du projet
+# Sfax en escale — IntegWeb
 
-## Proposition de sujet
+Site statique de découverte de sorties à Sfax, réalisé en HTML, CSS et JavaScript natifs, sans backend ni dépendance à installer.
 
-Sfax en escale est une proposition de guide web qui présente des idées de sorties culturelles et de détente dans la région de Sfax. Le sujet et le nom sont provisoires : le groupe doit les valider avant de produire les contenus définitifs.
+## Pages
 
-## Contraintes du projet
+- `index.html` : accueil et sélection de sorties.
+- `explorer.html` : grille de six idées de sorties.
+- `detail.html` : fiche pratique d’une sortie.
+- `contact.html` : formulaire avec validation HTML et confirmation locale.
+- `about.html` : présentation du projet et crédits des contenus.
+- `guide-style.html` : guide des composants et des styles.
 
-- HTML sémantique, CSS natif et JavaScript natif en modules.
-- Aucun framework, aucune bibliothèque de composants et aucun backend.
-- Au moins cinq pages HTML reliées par une navigation commune.
-- Une page de liste avec six cartes ou plus, une page de détail et une page avec formulaire.
-- CSS organisé avec des design tokens, des couches @layer, une convention BEM, du nesting et au moins cinq composants réutilisables.
-- Mise en page mobile-first avec Flexbox, Grid, unités fluides et au moins une container query.
-- Accessibilité clavier et objectif WCAG 2.2 AA; les critères doivent être vérifiés avant de les annoncer comme conformes.
-- JavaScript progressif : le contenu principal doit rester consultable sans script.
-- Images optimisées, icônes SVG et deux polices au maximum.
+## Contenus et fonctionnement
+
+Les activités sont des propositions fictives créées pour la maquette. Les six illustrations SVG de `assets/media/` sont originales et réalisées pour le projet. Le formulaire affiche une confirmation dans le navigateur ; aucune donnée n’est envoyée à un serveur.
+
+Le site comprend une navigation commune, un menu mobile, un choix de thème clair ou sombre mémorisé dans le navigateur, ainsi qu’une mise en page adaptée aux petits et grands écrans.
 
 ## Démarrer
 
-Le guide de style est le premier écran de travail. Ouvrir guide-style.html dans un navigateur. Le projet n’a pas de dépendances à installer.
+Ouvrir `index.html` dans un navigateur ou lancer un serveur statique depuis la racine du projet, par exemple avec Live Server dans VS Code.
 
-Les pages finales seront ajoutées après validation du sujet et de l’arborescence. Pour vérifier un site complet qui utilise des modules JavaScript, lancer un serveur statique depuis la racine du projet, par exemple avec Python : python -m http.server 8000, puis ouvrir http://localhost:8000.
+## Contraintes du projet
 
-## État du dépôt
-
-Cette livraison est une base de collaboration et un guide de composants. Elle ne constitue pas encore le site final : les cinq pages, le contenu validé, les médias et les interactions restent à construire en équipe.
-
+- HTML sémantique, CSS natif et JavaScript natif.
+- Aucun framework, aucune bibliothèque de composants et aucun backend.
+- Navigation clavier, états de focus visibles et progressive enhancement.
+- CSS organisé avec des design tokens, des couches `@layer`, des composants BEM et des mises en page mobile-first.
+- Les contrastes, le HTML et le CSS doivent être vérifiés avant toute déclaration de conformité aux critères WCAG.

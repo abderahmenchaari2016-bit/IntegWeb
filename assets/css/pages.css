@@ -1,7 +1,10 @@
 /* Pages du projet */
 .site-nav__link[aria-current="page"]{background:var(--color-accent-soft);color:var(--color-text)}
 .page-intro{padding-block:2rem 3rem}.page-intro p{max-width:65ch;color:var(--color-muted)}
+.experience-card__figure{width:100%;margin:0}
 .card-image{width:100%;aspect-ratio:8/3;object-fit:cover;background:var(--palette-sea-100)}
+.photo-credit{padding:.5rem 1rem 0;color:var(--color-muted);font-size:.72rem;line-height:1.45}
+.photo-credit a{color:inherit}
 .experience-card{display:flex;flex-direction:column}.experience-card__body{flex:1}
 .detail-layout{display:grid;gap:2rem}.detail-image{width:100%;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .detail-panel{padding:1.5rem;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface)}

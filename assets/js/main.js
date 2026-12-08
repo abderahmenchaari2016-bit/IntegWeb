@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     root.dataset.theme = theme;
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+      themeButton.setAttribute("aria-label", theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre");
       themeButton.textContent = theme === "dark" ? "Mode clair" : "Mode sombre";
     }
   };
@@ -42,6 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
       navigation.hidden = true;
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.focus();
+    });
+
+    window.matchMedia("(min-width: 42rem)").addEventListener("change", (event) => {
+      if (event.matches) {
+        navigation.hidden = false;
+      } else {
+        navigation.hidden = true;
+        menuButton.setAttribute("aria-expanded", "false");
+      }
     });
   }
 

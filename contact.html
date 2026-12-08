@@ -29,8 +29,8 @@
             <p>Une question, une suggestion de sortie ou une remarque sur le guide ? Envoyez-nous un message à l’aide du
                 formulaire.</p>
         </section>
-        <section class="contact-layout">
-            <form class="form-stack form-field" id="contact-form">
+        <div class="contact-layout">
+            <form class="form-stack form-field" id="contact-form" aria-label="Formulaire de contact">
                 <div><label class="form-field__label" for="nom">Nom complet</label><input class="form-field__control"
                         id="nom" name="nom" type="text" autocomplete="name" required minlength="2"
                         aria-describedby="nom-aide">
@@ -51,15 +51,15 @@
                     <p class="form-field__hint" id="message-aide">Dix caractères minimum.</p>
                 </div><button class="button button--primary" type="submit">Envoyer le message</button>
                 <p class="form-field__hint">Démo sans backend : aucune donnée n’est transmise à un serveur.</p>
-                <p id="form-status" class="form-status" role="status" hidden></p>
+                <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
             </form>
-            <aside class="hero-note">
-                <p class="hero-note__label">À propos du guide</p>
+            <aside class="hero-note" aria-labelledby="contact-guide-title">
+                <h2 class="hero-note__label" id="contact-guide-title">À propos du guide</h2>
                 <p>Sfax en escale est un projet pédagogique de découverte locale. Les propositions d’activités sont
-                    fictives ; les photos de la page Explorer sont créditées à leurs auteurs.</p>
+                    fictives ; les photos du site sont créditées à leurs auteurs.</p>
                 <p><strong>Réponse :</strong> le formulaire affiche une confirmation locale, sans envoi réel.</p>
             </aside>
-        </section>
+        </div>
     </main>
     <footer class="site-footer">
         <div class="page-width site-footer__inner">

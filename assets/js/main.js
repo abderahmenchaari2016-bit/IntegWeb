@@ -36,7 +36,42 @@ document.addEventListener("DOMContentLoaded", () => {
         menuButton.setAttribute("aria-expanded", "false");
       }
     });
+    navigation.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || menuButton.getAttribute("aria-expanded") !== "true") return;
+      event.preventDefault();
+      navigation.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.focus();
+    });
   }
+
+  const enableArrowNavigation = (container, selector) => {
+    const items = Array.from(container.querySelectorAll(selector));
+    items.forEach((item) => item.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight"));
+    container.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (!(event.target instanceof Element)) return;
+
+      const currentItem = event.target.closest(selector);
+      const currentIndex = items.indexOf(currentItem);
+      if (currentIndex === -1) return;
+
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const nextItem = items[currentIndex + direction];
+      if (!nextItem) return;
+
+      event.preventDefault();
+      nextItem.focus();
+    });
+  };
+
+  document.querySelectorAll(".site-nav").forEach((navigationGroup) => {
+    enableArrowNavigation(navigationGroup, ".site-nav__link");
+  });
+
+  document.querySelectorAll(".card-grid").forEach((grid) => {
+    enableArrowNavigation(grid, ".experience-card .text-link");
+  });
 
   const form = document.querySelector("#contact-form");
   form?.addEventListener("submit", (event) => {

@@ -13,7 +13,7 @@ Site statique de découverte de sorties à Sfax, réalisé en HTML, CSS et JavaS
 
 ## Contenus et fonctionnement
 
-Les activités sont des propositions créées pour la maquette. Les illustrations SVG de `assets/media/` sont originales et réalisées pour le projet. La page `explorer.html` utilise aussi six photos locales de Sfax et de Kerkennah, sous licence Creative Commons ; les auteurs, licences et pages sources sont indiqués sous chaque image. Le formulaire affiche une confirmation dans le navigateur ; aucune donnée n’est envoyée à un serveur.
+Les activités sont des propositions créées pour la maquette. Les illustrations SVG de `assets/media/` sont originales et réalisées pour le projet. Les pages d’accueil, Explorer et détail utilisent aussi des photos locales de Sfax et de Kerkennah, sous licence Creative Commons ; les auteurs, licences et pages sources sont indiqués sous chaque image. Le formulaire affiche une confirmation dans le navigateur ; aucune donnée n’est envoyée à un serveur.
 
 Le site comprend une navigation commune, un menu mobile, un choix de thème clair ou sombre mémorisé dans le navigateur, ainsi qu’une mise en page adaptée aux petits et grands écrans.
 

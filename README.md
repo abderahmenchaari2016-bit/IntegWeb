@@ -13,7 +13,7 @@ Site statique de découverte de sorties à Sfax, réalisé en HTML, CSS et JavaS
 
 ## Contenus et fonctionnement
 
-Les activités sont des propositions fictives créées pour la maquette. Chaque carte ouvre la fiche correspondante, avec son illustration, sa description et ses informations indicatives. Les six illustrations SVG de `assets/media/` sont originales et réalisées pour le projet. Le formulaire affiche une confirmation dans le navigateur ; aucune donnée n’est envoyée à un serveur.
+Les activités sont des propositions fictives créées pour la maquette. Chaque carte ouvre la fiche correspondante, avec une photo, sa description et ses informations indicatives. Les photos locales du dossier `assets/media/` proviennent de Wikimedia Commons ; leurs auteurs, sources et licences sont crédités dans `about.html`. Le formulaire affiche une confirmation dans le navigateur ; aucune donnée n’est envoyée à un serveur.
 
 Le site comprend une navigation commune, un menu mobile, un choix de thème clair ou sombre mémorisé dans le navigateur, ainsi qu’une mise en page adaptée aux petits et grands écrans.
 

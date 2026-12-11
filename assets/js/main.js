@@ -47,6 +47,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const initializeCardCarousel = (carousel) => {
+    const panel = carousel.querySelector(".card-grid");
+    const controls = carousel.querySelector("[data-card-controls]");
+    const previousButton = carousel.querySelector("[data-card-previous]");
+    const nextButton = carousel.querySelector("[data-card-next]");
+    if (!panel || !controls || !previousButton || !nextButton) return null;
+
+    panel.classList.add("is-carousel");
+    controls.hidden = false;
+    const updateControls = () => {
+      const maxScroll = panel.scrollWidth - panel.clientWidth;
+      previousButton.disabled = panel.scrollLeft <= 1;
+      nextButton.disabled = panel.scrollLeft >= maxScroll - 1;
+    };
+    const scrollByCard = (direction) => {
+      const card = panel.querySelector(".experience-card:not([hidden])");
+      if (!card) return;
+      const gap = Number.parseFloat(getComputedStyle(panel).columnGap) || 0;
+      panel.scrollBy({
+        left: direction * (card.getBoundingClientRect().width + gap),
+        behavior: "smooth"
+      });
+    };
+
+    previousButton.addEventListener("click", () => scrollByCard(-1));
+    nextButton.addEventListener("click", () => scrollByCard(1));
+    panel.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls);
+    updateControls();
+
+    return updateControls;
+  };
+
+  const cardCarouselUpdates = [...document.querySelectorAll("[data-card-carousel]")]
+    .map(initializeCardCarousel)
+    .filter(Boolean);
+
   const categoryTabs = document.querySelector("[data-category-tabs]");
   const categoryPanel = document.querySelector("[data-category-panel]");
   if (categoryTabs && categoryPanel) {
@@ -63,6 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const card of cards) {
         card.hidden = selectedTab.dataset.category !== "all" && card.dataset.category !== selectedTab.dataset.category;
       }
+      categoryPanel.scrollLeft = 0;
+      for (const updateControls of cardCarouselUpdates) updateControls();
     };
 
     categoryPanel.setAttribute("role", "tabpanel");
@@ -181,7 +220,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const detailPage = document.querySelector("[data-experience-detail]");
   if (detailPage) {
     const requestedSlug = new URLSearchParams(window.location.search).get("sortie");
-    const experience = Object.hasOwn(experiences, requestedSlug) ? experiences[requestedSlug] : experiences.medina;
+    const experienceSlugs = Object.keys(experiences);
+    const currentIndex = experienceSlugs.indexOf(requestedSlug);
+    const activeSlug = currentIndex === -1 ? experienceSlugs[0] : requestedSlug;
+    const experience = experiences[activeSlug];
     const setText = (selector, value) => {
       const element = document.querySelector(selector);
       if (element) element.textContent = value;
@@ -215,6 +257,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = `${experience.title} — Sfax en escale`;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute("content", experience.summary);
+
+    const navigation = document.querySelector("[data-detail-navigation]");
+    const previousLink = document.querySelector("[data-detail-previous]");
+    const nextLink = document.querySelector("[data-detail-next]");
+    if (navigation && previousLink && nextLink) {
+      const activeIndex = experienceSlugs.indexOf(activeSlug);
+      const previousSlug = experienceSlugs[(activeIndex - 1 + experienceSlugs.length) % experienceSlugs.length];
+      const nextSlug = experienceSlugs[(activeIndex + 1) % experienceSlugs.length];
+
+      previousLink.href = `detail.html?sortie=${previousSlug}`;
+      previousLink.setAttribute("aria-label", `Sortie précédente : ${experiences[previousSlug].title}`);
+      nextLink.href = `detail.html?sortie=${nextSlug}`;
+      nextLink.setAttribute("aria-label", `Sortie suivante : ${experiences[nextSlug].title}`);
+      navigation.hidden = false;
+    }
   }
 
   const form = document.querySelector("#contact-form");

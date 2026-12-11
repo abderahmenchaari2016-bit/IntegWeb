@@ -30,7 +30,12 @@
                 Sélectionnez une carte pour consulter la fiche détaillée.</p>
         </section>
         <section class="content-section">
-            <div class="card-grid">
+            <div class="card-carousel" data-card-carousel>
+                <div class="card-carousel__controls" data-card-controls hidden>
+                    <button class="button button--quiet" type="button" data-card-previous aria-label="Carte précédente">←</button>
+                    <button class="button button--quiet" type="button" data-card-next aria-label="Carte suivante">→</button>
+                </div>
+                <div class="card-grid">
                 <article class="experience-card"><img class="card-image" src="assets/media/grande-mosquee-sfax.jpg"
                         alt="Vue de la Grande Mosquée et des toits de la médina de Sfax" loading="lazy">
                     <div class="experience-card__body"><span class="badge">Balade</span>
@@ -85,6 +90,7 @@
                                 aria-hidden="true">→</span></a>
                     </div>
                 </article>
+                </div>
             </div>
         </section>
     </main>

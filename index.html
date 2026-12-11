@@ -64,7 +64,12 @@
                 <button class="button button--quiet experience-tab" id="tab-detente" type="button" role="tab"
                     aria-selected="false" aria-controls="sorties-panel" tabindex="-1" data-category="detente">Détente</button>
             </div>
-            <div class="card-grid" id="sorties-panel" data-category-panel>
+            <div class="card-carousel" data-card-carousel>
+                <div class="card-carousel__controls" data-card-controls hidden>
+                    <button class="button button--quiet" type="button" data-card-previous aria-label="Carte précédente">←</button>
+                    <button class="button button--quiet" type="button" data-card-next aria-label="Carte suivante">→</button>
+                </div>
+                <div class="card-grid" id="sorties-panel" data-category-panel>
                 <article class="experience-card" data-category="balade"><img class="card-image" src="assets/media/grande-mosquee-sfax.jpg"
                         alt="Vue de la Grande Mosquée et des toits de la médina de Sfax" loading="lazy">
                     <div class="experience-card__body"><span class="badge">Balade</span>
@@ -119,6 +124,7 @@
                                 aria-hidden="true">→</span></a>
                     </div>
                 </article>
+                </div>
             </div>
         </section>
     </main>

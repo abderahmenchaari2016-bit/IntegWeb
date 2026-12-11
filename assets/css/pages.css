@@ -17,6 +17,13 @@
     gap: var(--space-6);
   }
 
+  .detail-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block-end: var(--space-5);
+  }
+
   .detail-layout > div > .content-section {
     display: grid;
     gap: var(--space-4);
@@ -79,6 +86,41 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     margin-block-end: var(--space-5);
+  }
+
+  .card-carousel__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+  }
+
+  .card-grid.is-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .card-grid.is-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-grid.is-carousel > .experience-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 42rem) {
+    .card-grid.is-carousel > .experience-card {
+      flex-basis: calc((100% - var(--space-5)) / 2);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .card-grid.is-carousel > .experience-card {
+      flex-basis: calc((100% - 2 * var(--space-5)) / 3);
+    }
   }
 
   .experience-tab[aria-selected="true"] {
